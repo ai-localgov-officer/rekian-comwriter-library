@@ -5,11 +5,11 @@ description: 공문서·보고서 재기안 특화 HWPX 스킬. 기존 지자체
 
 # HWPX Rekian
 
-`hwpx-rekian` is the reference-driven redrafting skill.
+`hwpx-rekian`은 레퍼런스 기반 재기안 스킬이다.
 
 이 스킬의 목적은 HWPX를 "다룬다"가 아니라, 기존 공문서를 "재기안"하는 것이다.
 
-Use this skill when the user means:
+사용자의 요청이 다음을 뜻할 때 이 스킬을 쓴다:
 
 - `재기안`
 - `서식 복제`
@@ -18,10 +18,10 @@ Use this skill when the user means:
 - `기존 문서 스타일을 최대한 따라가기`
 - `레퍼런스 문서와 거의 같은 흐름으로 새 문서 작성`
 
-Do not use this skill for generic `.hwpx` inspection or one-off document generation without a reference.  
+레퍼런스 없는 범용 `.hwpx` 열람이나 일회성 문서 생성에는 이 스킬을 쓰지 않는다.  
 그 경우는 `hwpx`가 맞다.
 
-## Core Principle
+## 핵심 원칙
 
 핵심은 "새 문서를 예쁘게 만든다"가 아니라 "레퍼런스 문서의 형식 논리를 보존한다"이다.
 
@@ -40,7 +40,7 @@ Do not use this skill for generic `.hwpx` inspection or one-off document generat
 - 지역명, 사업명, 예산 수치, 일정 등 사실값
 - 해당 기관에 맞지 않는 고유 정보
 
-## Primary Resources
+## 주요 리소스
 
 이 스킬은 내부적으로 `hwpx` 계열 도구를 재사용할 수 있다.  
 하지만 판단 기준은 항상 "형식 재현"이다.
@@ -52,79 +52,79 @@ Do not use this skill for generic `.hwpx` inspection or one-off document generat
 - `templates/`: 기본 골격 출발점
 - `examples/`: 샘플 흐름 참고
 
-## COM Backend
+## COM 백엔드
 
 **기본 원칙: `hwpx-rekian`은 읽기·분석·보존 판단 담당이다. 쓰기 능력은 제한적인 순수 XML 조작뿐이므로, 실제 최종 문서 생성은 `hwp-com-writer`가 기본 백엔드다.** 순수 XML 쓰기(`build_hwpx.py` 등)는 구조가 단순하고 시각 검증 부담이 낮은 경우에만 직접 수행한다.
 
-`hwpx-rekian` decides what must be preserved. It should not duplicate the detailed Hancom COM rules.
+`hwpx-rekian`은 무엇을 보존할지 판단하는 쪽이다. 한컴 COM의 세부 규칙을 여기서 중복 기술하지 않는다.
 
-When a redrafting task needs HWP legacy conversion, Hancom-rendered fidelity, COM-only insertion/replacement, SaveAs-based HWPX generation, or XML postprocessing after COM output, use `hwp-com-writer` as the execution backend.
+재기안 작업에 HWP 레거시 변환, 한컴 렌더링 충실도, COM 전용 삽입/치환, SaveAs 기반 HWPX 생성, COM 출력 후 XML 후처리가 필요하면 `hwp-com-writer`를 실행 백엔드로 쓴다.
 
-Use `hwp-com-writer` when:
+`hwp-com-writer`를 쓰는 경우:
 
-- the input is `.hwp` and must be converted to `.hwpx`
-- visual fidelity depends on Hancom's own rendering engine
-- XML-only editing risks breaking tables, fixed layout, or nested document structure
-- the work requires COM SaveAs, security module registration, table insertion, cell styling, or hybrid XML postprocessing
+- 입력이 `.hwp`라서 `.hwpx`로 변환해야 할 때
+- 시각적 충실도가 한컴 자체 렌더링 엔진에 달려 있을 때
+- XML만 고치면 표, 고정 레이아웃, 중첩 문서 구조가 깨질 위험이 있을 때
+- COM SaveAs, 보안모듈 등록, 표 삽입, 셀 스타일링, 하이브리드 XML 후처리가 필요할 때
 
-Keep the division of responsibility clear:
+역할 분담을 명확히 유지한다:
 
-- `hwpx-rekian`: reference analysis, preservation decisions, public-document tone, and redrafting flow
-- `hwp-com-writer`: Hancom COM automation, HWP/HWPX conversion, precise rendering operations, and postprocess patches
+- `hwpx-rekian`: 레퍼런스 분석, 보존 판단, 공문서 문체, 재기안 흐름
+- `hwp-com-writer`: 한컴 COM 자동화, HWP/HWPX 변환, 정밀 렌더링 작업, 후처리 패치
 
-## Rekian Library First
+## 라이브러리 우선 확인
 
-Before asking the user for a brand-new reference, check whether `rekian-library` already has a reusable format.
+사용자에게 새 레퍼런스를 요청하기 전에, `rekian-library`에 재사용 가능한 서식이 이미 있는지 확인한다.
 
-Primary library path:
+기본 라이브러리 경로:
 
 - `<repo-root>/rekian-library`
 
-What to inspect first:
+먼저 확인할 것:
 
-- `formats/*/format.json`: reusable format assets
-- `formats/*/format_profile.json`: cached structure, slot, and layout profile
-- `formats/*/placeholder_schema.json`: semantic input contract for generation
-- `contents/*/content.json`: reusable content assets
-- `README.md`: library rules, especially sanitization and composition expectations
+- `formats/*/format.json`: 재사용 가능한 서식 자산
+- `formats/*/format_profile.json`: 캐시된 구조·슬롯·레이아웃 프로필
+- `formats/*/placeholder_schema.json`: 생성용 의미 슬롯 입력 계약
+- `contents/*/content.json`: 재사용 가능한 콘텐츠 자산
+- `README.md`: 라이브러리 규칙, 특히 정제와 조립 기준
 
-Default behavior:
+기본 동작:
 
-1. Inspect the library formats and cached profiles first.
-2. If one or more formats look relevant, briefly list them for the user.
-3. If a matching `format_profile.json` exists, use it before re-reading the raw reference.
-4. Ask which format the user wants to use before requesting a new raw reference document.
-5. Only fall back to extracting a new format when the library does not contain a suitable candidate.
+1. 라이브러리의 서식과 캐시된 프로필을 먼저 확인한다.
+2. 관련 있어 보이는 서식이 있으면 사용자에게 간단히 목록으로 보여준다.
+3. 맞는 `format_profile.json`이 있으면 원본 레퍼런스를 다시 읽기 전에 그것을 쓴다.
+4. 새 원본 레퍼런스를 요청하기 전에 어느 서식을 쓸지 먼저 묻는다.
+5. 라이브러리에 맞는 후보가 없을 때만 새 서식 추출로 넘어간다.
 
-When listing library choices, prefer format id + one-line description, for example:
+라이브러리 후보를 보여줄 때는 format id + 한 줄 설명 형태로 쓴다. 예:
 
-- `gwangyang-chief-meeting`: one-page executive meeting brief
-- `mss-project-plan-2023`: Ministry of SMEs and Startups project plan skeleton
+- `gwangyang-chief-meeting`: 1페이지 직속실회의 보고 서식
+- `mss-project-plan-2023`: 중소벤처기업부 사업계획서 골격
 
-## Format Profile Cache
+## 서식 프로필 캐시
 
-For slow or repeatable document-generation work, separate reading from writing:
+느리거나 반복되는 문서 생성 작업에서는 읽기와 쓰기를 분리한다:
 
-- Rekian reads the reference once and stores the read structure in `rekian-library`.
-- COM-writer loads that profile and generates the actual HWPX/PDF.
+- Rekian이 레퍼런스를 한 번 읽고, 읽은 구조를 `rekian-library`에 저장한다.
+- COM-writer가 그 프로필을 로드해서 실제 HWPX/PDF를 생성한다.
 
-Profile files live under `formats/<format-id>/`:
+프로필 파일은 `formats/<format-id>/` 아래에 둔다:
 
-- `format.json`: asset id, label, description, and workflow metadata
-- `format_profile.json`: package type, section/table/cell counts, text-node count, resource count, slot detection, zone map, fingerprint, and source audit
-- `placeholder_schema.json`: semantic keys that COM-writer should fill
+- `format.json`: 자산 id, 라벨, 설명, 워크플로우 메타데이터
+- `format_profile.json`: 패키지 유형, 섹션/표/셀 수, 텍스트 노드 수, 리소스 수, 슬롯 감지, 구역 맵, 지문(fingerprint), 원본 감사 정보
+- `placeholder_schema.json`: COM-writer가 채워야 할 의미 키
 
-Use `rekian-library/scripts/extract_format_profile.py` to create or refresh the cache from a `.hwpx` or `.odt` reference. The profile must not copy the original document; store only structure, slots, hashes, and source audit metadata unless a sanitized template is intentionally created.
+캐시 생성·갱신은 `rekian-library/scripts/extract_format_profile.py`로 `.hwpx`나 `.odt` 레퍼런스에서 수행한다. 프로필은 원본 문서를 복사하면 안 된다. 정제된 템플릿을 의도적으로 만드는 경우가 아니라면 구조, 슬롯, 해시, 원본 감사 메타데이터만 저장한다.
 
-When handing off to `hwp-com-writer`, pass the format id and require this load order:
+`hwp-com-writer`에 넘길 때는 format id를 전달하고 이 로드 순서를 요구한다:
 
 1. `formats/<format-id>/format.json`
 2. `formats/<format-id>/format_profile.json`
 3. `formats/<format-id>/placeholder_schema.json`
 
-Only refresh the raw reference when the cached profile lacks a required slot, the source format changed, or visual verification fails.
+캐시된 프로필에 필요한 슬롯이 없거나, 원본 서식이 바뀌었거나, 시각 검증이 실패할 때만 원본 레퍼런스를 다시 읽는다.
 
-## Required Inputs
+## 필요한 입력
 
 가능하면 아래를 먼저 확보한다.
 
@@ -137,7 +137,7 @@ Only refresh the raw reference when the cached profile lacks a required slot, th
 레퍼런스가 없으면 `hwpx-rekian`의 강점이 줄어든다.  
 그 경우는 먼저 템플릿 후보를 정하거나 `hwpx` 방식의 범용 생성으로 전환할지 판단한다.
 
-## Recommended Workflow
+## 권장 워크플로우
 
 1. 레퍼런스 문서의 제목 체계, 결재부, 본문 블록, 표 패턴을 먼저 분석한다.
 2. 그대로 유지할 형식 요소와 바꿔야 할 기관별 요소를 분리한다.
@@ -145,25 +145,25 @@ Only refresh the raw reference when the cached profile lacks a required slot, th
 4. 필요하면 `header.xml`, `section0.xml`, 표 구조를 추출하거나 재조합한다.
 5. 최종 결과가 "새 문서"이면서도 "같은 부류의 문서"로 보이는지 확인한다.
 
-## Behavioral Rule
+## 행동 규칙
 
 - 사용자가 레퍼런스를 줬다면 새로운 스타일을 임의로 제안하지 않는다.
 - 시각적 100% 복제가 어렵더라도, 블록 순서와 형식 인상은 최대한 유지한다.
 - 내용 치환 때문에 문서 톤이 무너지지 않게 공공문서 문체를 정돈한다.
 - 필요한 경우 레퍼런스와 달라진 부분을 명시적으로 기록한다.
 
-## XML Guardrails
+## XML 안전 규칙
 
-When redrafting XML directly, follow these rules by default:
+XML을 직접 고쳐서 재기안할 때는 기본적으로 다음 규칙을 따른다:
 
-- Replace only leaf paragraphs. Skip container paragraphs that contain nested `hp:tbl` or nested `hp:p`.
-- Preserve the original bullet/number prefix run when the paragraph begins with `-`, `*`, `**`, `***`, `○`, `□`, numbered markers, or similar list prefixes.
-- Remove every `hp:linesegarray` after text replacement so Hancom recalculates line breaks and spacing on open.
-- Treat cover pages, TOCs, and nested-table blocks as format-specific zones. Do not blindly replace their outer wrapper paragraphs.
+- 말단(leaf) 문단만 치환한다. 내부에 `hp:tbl`이나 `hp:p`가 중첩된 컨테이너 문단은 건너뛴다.
+- 문단이 `-`, `*`, `**`, `***`, `○`, `□`, 번호 매김 등 목록 접두어로 시작하면 원래 접두어 run을 보존한다.
+- 텍스트 치환 후에는 모든 `hp:linesegarray`를 제거해서, 한컴이 문서를 열 때 줄바꿈과 간격을 다시 계산하게 한다.
+- 표지, 목차, 중첩 표 블록은 서식 고유 구역으로 취급한다. 그 바깥 래퍼 문단을 무턱대고 치환하지 않는다.
 
-Use `scripts/rekian_xml.py` for these safeguards instead of rewriting the logic ad hoc.
+이 안전장치는 즉석에서 다시 구현하지 말고 `scripts/rekian_xml.py`를 사용한다.
 
-## Common Prompt Shapes
+## 대표 요청 유형
 
 이 스킬이 특히 잘 맞는 요청:
 

@@ -1,29 +1,29 @@
-# Publication Scope
+# 공개 범위
 
-This repository is a clean public packaging of Rekian, COM-writer, and the Rekian library pattern.
+이 저장소는 Rekian, COM-writer, Rekian 라이브러리 패턴을 정제해서 공개용으로 패키징한 것입니다.
 
-## Included
+## 포함하는 것
 
-- Agent skill instructions for `hwpx-rekian`, `hwp-com-writer`, and `rekian-library`
-- Pure-Python HWPX helper scripts and examples
-- Hancom COM helper scripts and XML postprocess utilities
-- Sanitized format profile examples
-- Sanitized content and table-profile examples
-- Document-type routing taxonomy
-- Architecture notes explaining the collaboration model
+- `hwpx-rekian`, `hwp-com-writer`, `rekian-library` 에이전트 스킬 지침
+- 순수 Python HWPX 헬퍼 스크립트와 예제
+- 한컴 COM 헬퍼 스크립트와 XML 후처리 유틸리티
+- 정제된 서식 프로필 예시
+- 정제된 콘텐츠·표 프로필 예시
+- 문서 유형 라우팅 분류(taxonomy)
+- 협업 모델을 설명하는 아키텍처 문서
 
-## Excluded
+## 제외하는 것
 
-- Original `.hwp` and `.hwpx` reference documents
-- Generated `.hwpx` outputs
-- Rendered PDFs and preview images
-- Local Windows project paths
-- Personal names, private phone numbers, internal-only notes, and local provenance paths
-- Python bytecode and generated cache directories
-- Prior local Git history from staging folders
+- 원본 `.hwp`, `.hwpx` 레퍼런스 문서
+- 생성된 `.hwpx` 산출물
+- 렌더링된 PDF와 미리보기 이미지
+- 로컬 Windows 프로젝트 경로
+- 실명, 개인 전화번호, 내부 전용 메모, 로컬 출처 경로
+- Python 바이트코드와 생성 캐시 디렉터리
+- 스테이징 폴더의 기존 로컬 Git 히스토리
 
-## Sanitization Policy
+## 정제 정책
 
-Format profiles may preserve structural counts, slot labels, zone maps, and layout constraints. They must not publish raw reference documents or reproduce private body text.
+서식 프로필은 구조 카운트, 슬롯 라벨, 구역 맵(zone map), 레이아웃 제약을 보존할 수 있습니다. 다만 원본 레퍼런스 문서를 그대로 싣거나 비공개 본문 텍스트를 재현해서는 안 됩니다.
 
-Content examples should be reusable and non-personal. If a content asset is based on real administrative work, keep only the reusable policy/report logic and remove local-only facts.
+콘텐츠 예시는 재사용 가능하고 개인정보가 없어야 합니다. 실제 행정 업무를 바탕으로 한 콘텐츠 자산이라면 재사용 가능한 정책·보고 논리만 남기고 로컬 전용 사실은 제거합니다.

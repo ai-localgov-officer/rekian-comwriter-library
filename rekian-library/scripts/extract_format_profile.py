@@ -324,18 +324,19 @@ def build_format_json(
 
 
 def write_readme(path: Path, label: str, source_path: Path, document_type: str) -> None:
+    # 전체 로컬 경로는 README에 남기지 않는다(공개 시 로컬 경로 유출 방지). 파일명만 기록.
     text = f"""# {label}
 
-This Rekian format asset stores read format information only.
+이 Rekian 서식 자산은 읽어들인 서식 정보만 저장합니다.
 
-- Source reference: `{source_path}`
-- Document type: `{document_type}`
-- Profile: `format_profile.json`
-- Handoff schema: `placeholder_schema.json`
-- Reader: `hwpx-rekian`
-- Writer: `hwp-com-writer`
+- 원본 레퍼런스: `{source_path.name}` (공개 저장소에 올릴 때는 이 줄을 일반화할 것)
+- 문서 유형: `{document_type}`
+- 프로필: `format_profile.json`
+- 핸드오프 스키마: `placeholder_schema.json`
+- 읽기: `hwpx-rekian`
+- 쓰기: `hwp-com-writer`
 
-Do not store the original source file or preview images in this format asset unless a sanitized template is intentionally created.
+정제된 템플릿을 의도적으로 만드는 경우가 아니라면, 이 서식 자산에 원본 파일이나 미리보기 이미지를 저장하지 마세요.
 """
     path.write_text(text, encoding="utf-8")
 

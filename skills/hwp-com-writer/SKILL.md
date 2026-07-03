@@ -402,28 +402,28 @@ hwp.Quit()
 1,100줄 분량으로 Phase 0~5 전체 시행착오, 디버깅 방법, 버전 히스토리 포함.
 
 
-## When To Switch From XML To COM
+## XML에서 COM으로 전환하는 시점
 
-Use this skill as the default fallback when `hwpx` reaches structural validity but still fails visually in Hancom.
+`hwpx`가 구조적으로는 유효한 문서를 만들었는데 한컴에서 시각적으로 깨질 때, 이 스킬을 기본 대안으로 쓴다.
 
-### Prefer COM when
-- the reference cover has fixed boxes for date, department, approval, or stamps
-- visible text sits inside table cells or anchored controls
-- the body uses many small runs or text nodes for one rendered line
-- exact visual reproduction matters more than raw generation speed
+### COM을 우선하는 경우
+- 레퍼런스 표지에 날짜, 부서, 결재, 직인용 고정 박스가 있을 때
+- 보이는 텍스트가 표 셀이나 고정 컨트롤 안에 들어 있을 때
+- 렌더링된 한 줄이 여러 개의 작은 run/텍스트 노드로 쪼개져 있을 때
+- 생성 속도보다 정확한 시각적 재현이 중요할 때
 
-### Core operating rule
-Work from the reference document layout and replace visible text in place.
-Do not rebuild the document from scratch unless the document is structurally simple.
+### 핵심 운용 규칙
+레퍼런스 문서의 레이아웃을 기준으로 삼고, 보이는 텍스트를 제자리에서 치환한다.
+구조가 단순한 문서가 아니라면 문서를 처음부터 다시 만들지 않는다.
 
-### In-place replacement rules
-1. Open the original reference document or a direct working copy.
-2. Keep the cover/header/table/text-box structure intact.
-3. Replace text at the existing position first; only create new objects when the reference truly has no slot.
-4. For box or cell content, target the inner paragraph/cell text, not the surrounding paragraph index guessed from XML alone.
-5. If XML inspection is still useful, use `hwpx` only for analysis and hand the final write-back to COM.
+### 제자리 치환 규칙
+1. 원본 레퍼런스 문서나 그 작업 사본을 연다.
+2. 표지/머리말/표/텍스트박스 구조를 그대로 유지한다.
+3. 기존 위치의 텍스트 치환을 우선하고, 레퍼런스에 정말 슬롯이 없을 때만 새 객체를 만든다.
+4. 박스나 셀 내용은 XML만 보고 추측한 문단 인덱스가 아니라, 내부 문단/셀 텍스트를 직접 겨냥한다.
+5. XML 분석이 여전히 유용하면 `hwpx`는 분석에만 쓰고, 최종 쓰기는 COM에 넘긴다.
 
-### Recommended handoff from `hwpx`
-- Use `analyze_template.py` or XML inspection to identify paragraph, run, and cell structure.
-- If red flags appear, stop patching XML repeatedly.
-- Move to COM for the final pass and let Hancom recalculate layout natively.
+### `hwpx`에서 넘어오는 권장 방식
+- `analyze_template.py`나 XML 분석으로 문단, run, 셀 구조를 파악한다.
+- 위험 신호가 보이면 XML 패치를 반복하지 말고 멈춘다.
+- 마지막 패스는 COM으로 넘기고, 레이아웃 재계산은 한컴에 맡긴다.

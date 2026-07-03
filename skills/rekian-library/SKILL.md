@@ -1,59 +1,59 @@
 ---
 name: rekian-library
-description: Rekian format/content library guide. Use when you need to inspect reusable document formats and content assets before choosing a new HWPX reference.
+description: Rekian 서식/콘텐츠 라이브러리 가이드. 새 HWPX 레퍼런스를 고르기 전에 재사용 가능한 문서 서식과 콘텐츠 자산을 먼저 확인해야 할 때 사용한다.
 ---
 
 # Rekian Library
 
-`rekian-library` is the asset library behind `hwpx-rekian`.
+`rekian-library`는 `hwpx-rekian`의 뒤에 있는 자산 라이브러리다.
 
-Its job is not to generate a document by itself. Its job is to answer:
+이 스킬의 역할은 문서를 직접 생성하는 것이 아니다. 다음 질문에 답하는 것이다.
 
-- what reusable formats already exist
-- what reusable content assets already exist
-- whether the requested document should reuse an existing format or require a new extraction
+- 이미 어떤 재사용 가능한 서식이 있는가
+- 이미 어떤 재사용 가능한 콘텐츠 자산이 있는가
+- 요청받은 문서를 기존 서식으로 재사용할 수 있는가, 아니면 새로 추출해야 하는가
 
-## Library Path
+## 라이브러리 경로
 
-Primary path:
+기본 경로:
 
 - `<repo-root>/rekian-library`
 
-Key folders:
+주요 폴더:
 
-- `formats/`: sanitized format assets
-- `contents/`: reusable content assets
-- `scripts/`: composer and utility scripts
-- `README.md`: design and sanitization rules
+- `formats/`: 정제된 서식 자산
+- `contents/`: 재사용 가능한 콘텐츠 자산
+- `scripts/`: 컴포저와 유틸리티 스크립트
+- `README.md`: 설계 규칙과 정제 규칙
 
-## Default Workflow
+## 기본 워크플로우
 
-1. Inspect `formats/*/format.json` first.
-2. Summarize available format ids, labels, and one-line descriptions.
-3. If the user asked for redrafting, ask which existing format should be used.
-4. If no existing format fits, say that a new format extraction is needed.
-5. If content reuse is relevant, inspect `contents/*/content.json` and propose a reusable content asset.
+1. `formats/*/format.json`을 먼저 확인한다.
+2. 사용 가능한 format id, 라벨, 한 줄 설명을 요약한다.
+3. 사용자가 재기안을 요청했다면, 어느 기존 서식을 쓸지 먼저 묻는다.
+4. 맞는 서식이 없으면 새 서식 추출이 필요하다고 말한다.
+5. 콘텐츠 재사용이 유의미하면 `contents/*/content.json`을 확인하고 재사용할 콘텐츠 자산을 제안한다.
 
-## Response Rule
+## 응답 규칙
 
-When the library contains plausible choices, do not jump straight into raw reference analysis.
+라이브러리에 쓸 만한 후보가 있으면, 바로 원본 레퍼런스 분석으로 들어가지 않는다.
 
-Instead ask a short format-selection question such as:
+대신 짧은 서식 선택 질문을 먼저 한다. 예:
 
 - `현재 라이브러리에 gwangyang-chief-meeting, mss-project-plan-2023 포맷이 있습니다. 어느 서식으로 갈까요?`
 
-If the library clearly has no suitable format, say so directly and move on to new reference extraction.
+라이브러리에 맞는 서식이 명확히 없으면 그렇다고 바로 말하고 새 레퍼런스 추출로 넘어간다.
 
-## Sanitization Rule
+## 정제 규칙
 
-Treat this library as a public-safe asset store.
+이 라이브러리는 공개해도 안전한 자산 저장소로 취급한다.
 
-- Do not rely on original `reference.hwpx` files being present.
-- Do not rely on original `Preview/PrvImage.png` files being present.
-- Assume formats are sanitized structure assets.
-- Assume content assets should avoid municipality-specific details, writer identity, internal budgets, and personal information.
+- 원본 `reference.hwpx` 파일이 있다고 가정하지 않는다.
+- 원본 `Preview/PrvImage.png` 파일이 있다고 가정하지 않는다.
+- 서식은 정제된 구조 자산이라고 가정한다.
+- 콘텐츠 자산에는 특정 지자체 세부정보, 작성자 신원, 내부 예산, 개인정보가 없어야 한다고 가정한다.
 
-## Typical Use Cases
+## 대표 사용 상황
 
 - `rekian에서 쓸 수 있는 서식 뭐 있어?`
 - `이 안건을 기존 라이브러리 서식으로 만들 수 있어?`
